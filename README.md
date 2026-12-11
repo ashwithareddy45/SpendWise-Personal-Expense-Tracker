@@ -187,3 +187,16 @@ Project Repository: [SpendWise – Personal Expense Tracker](https://github.com/
 ---
 
 *SpendWise – Making personal expense tracking simple and organized.*
+## Application Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Login Page
+![Login](screenshots/login.png)
+
+### Expenses Page
+![Expenses](screenshots/expenses.png)
+
+### Categories Page
+![Categories](screenshots/categories.png)
