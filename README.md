@@ -190,13 +190,13 @@ Project Repository: [SpendWise – Personal Expense Tracker](https://github.com/
 ## Application Screenshots
 
 ### Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](screenshots/dashboard.jpeg)
 
 ### Login Page
-![Login](screenshots/login.png)
+![Login](screenshots/login.jpeg)
 
 ### Expenses Page
-![Expenses](screenshots/expenses.png)
+![Expenses](screenshots/expenses.jpeg)
 
 ### Categories Page
-![Categories](screenshots/categories.png)
+![Categories](screenshots/categories.jpeg)
