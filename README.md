@@ -1,58 +1,127 @@
-# Personal Expense Tracker
+# SpendWise – Personal Expense Tracker
 
-A full-stack expense tracker built with React (Vite), FastAPI and PostgreSQL.
+A full-stack personal expense management application built to help users track, organize, and manage their daily expenses.
+
+SpendWise provides a simple dashboard where users can register, log in, create expense categories, record transactions, and monitor their spending.
 
 ## Features
-- User registration and login with hashed passwords and JWT authentication.
-- Each user can access only their own categories and expenses.
-- Create personal expense categories.
-- Add expenses with amount, category and date.
-- View expenses newest first and see total spending.
-- Delete expenses.
-- Responsive dashboard UI.
 
-## Requirements
+- **User Authentication:** Register and log in securely using JWT authentication.
+- **Personal Dashboard:** View total spending, transaction count, and available categories.
+- **Expense Management:** Add and delete expenses with amount, category, and date.
+- **Category Management:** Create and manage personalized expense categories.
+- **Expense History:** View recorded transactions with category, date, and amount.
+- **Database Integration:** Store user accounts, categories, and expenses in PostgreSQL.
+- **Responsive Interface:** Clean and user-friendly React interface.
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React.js, Vite |
+| Styling | CSS |
+| Backend | Python, FastAPI |
+| Database | PostgreSQL |
+| ORM | SQLAlchemy |
+| Authentication | JWT |
+| Password Security | Argon2 |
+| API Communication | Axios |
+| Development Tools | VS Code, Git, GitHub |
+
+## Project Structure
+
+```text
+Personal-Expense-Tracker/
+│
+├── backend/
+│   ├── routers/
+│   │   ├── auth_routes.py
+│   │   ├── category_routes.py
+│   │   └── expense_routes.py
+│   ├── auth.py
+│   ├── database.py
+│   ├── main.py
+│   ├── models.py
+│   ├── schemas.py
+│   ├── requirements.txt
+│   └── .env.example
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── api.js
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── package.json
+│   └── vite.config.js
+│
+├── .gitignore
+└── README.md
+```
+
+## Installation and Setup
+
+### Prerequisites
+
+Install the following:
+
+- Python 3.12 (or another compatible Python 3 version)
 - Node.js (LTS)
-- Python 3.10+
-- PostgreSQL 14+
-- VS Code (recommended)
+- PostgreSQL
+- Git
 
-## 1. Create the PostgreSQL database
-Open pgAdmin or the PostgreSQL SQL Shell and run:
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/ashwithareddy45/SpendWise-Personal-Expense-Tracker.git
+cd SpendWise-Personal-Expense-Tracker
+```
+
+### 2. Set Up the PostgreSQL Database
+
+Open pgAdmin or PostgreSQL SQL Shell and execute:
 
 ```sql
 CREATE DATABASE expense_tracker;
 ```
 
-## 2. Configure and start the backend (Windows PowerShell)
-Open a terminal in the project root:
+### 3. Set Up the Backend
+
+Open a terminal:
 
 ```powershell
 cd backend
-python -m venv venv
-.env\Scripts\Activate.ps1
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+```
+
+Create your environment file:
+
+```powershell
 Copy-Item .env.example .env
 ```
 
-Edit `backend/.env` and replace `YOUR_POSTGRES_PASSWORD` with the password you set for PostgreSQL. Also replace `SECRET_KEY` with a long random value.
+Open `backend/.env` and configure your PostgreSQL database connection and a secure secret key.
 
-If PowerShell blocks virtual-environment activation, run this once in that terminal:
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.env\Scripts\Activate.ps1
-```
+Start the backend:
 
-Start the API:
 ```powershell
 uvicorn main:app --reload
 ```
 
-API health check: http://localhost:8000/
-Interactive API docs: http://localhost:8000/docs
+Backend API:
 
-## 3. Start the frontend
-Open a second VS Code terminal at the project root:
+`http://localhost:8000`
+
+Interactive API documentation:
+
+`http://localhost:8000/docs`
+
+### 4. Set Up the Frontend
+
+Open a second terminal:
 
 ```powershell
 cd frontend
@@ -60,32 +129,61 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173/
+Open the application:
 
-## 4. Try the application
-1. Create an account with your name, email and a password of at least 8 characters.
-2. Log in.
-3. Add a custom category if needed.
-4. Add expenses and verify the total and history.
-5. Delete an expense and verify the total changes.
+`http://localhost:5173`
 
-## Database tables
-- `users`: user accounts and password hashes.
-- `categories`: categories owned by a user.
-- `expenses`: expenses linked to both the owning user and a category.
+## How to Use SpendWise
 
-Tables are created automatically by the backend on first start.
+1. Open the application in your browser.
+2. Register a new account.
+3. Log in using your credentials.
+4. View your dashboard and spending summary.
+5. Create expense categories.
+6. Add expenses with their amount, category, and date.
+7. View your expense history.
+8. Delete an expense when required.
 
-## Security and configuration notes
-- Never commit your `.env` file or real credentials.
-- `.env.example` is a template only.
-- Passwords are hashed using Argon2.
-- API routes for categories and expenses require a valid JWT.
-- Queries are scoped to the authenticated user.
+## Database Design
 
-## Assumptions
-- Currency is displayed as Indian Rupees (₹).
-- The application uses one currency per installation.
-- Expenses are listed by date, newest first; same-day entries show newest first.
-- The initial categories are created for each new user and can be supplemented with custom categories.
-- Optional bonus features such as editing, filtering, CSV export, budgets and deployment are not included in this core version.
+The application uses PostgreSQL with the following main tables:
+
+- **Users:** Stores user account information.
+- **Categories:** Stores expense categories associated with users.
+- **Expenses:** Stores expense records associated with users and categories.
+
+## Security
+
+- Passwords are securely hashed.
+- JWT authentication protects private API routes.
+- User-specific data is scoped to the authenticated account.
+- Database credentials and secret keys are stored in environment variables.
+- Environment files are excluded from Git using `.gitignore`.
+
+**Important:** Never upload your actual `.env` file or private credentials to GitHub.
+
+## Future Enhancements
+
+Potential improvements include:
+
+- Expense editing
+- Monthly expense reports
+- Date and category filters
+- CSV export
+- Monthly budget tracking
+- Data visualization and spending charts
+- Cloud deployment
+
+## Author
+
+**Ashwitha Reddy**
+
+B.Tech – Information Technology
+
+GitHub: [ashwithareddy45](https://github.com/ashwithareddy45)
+
+Project Repository: [SpendWise – Personal Expense Tracker](https://github.com/ashwithareddy45/SpendWise-Personal-Expense-Tracker)
+
+---
+
+*SpendWise – Making personal expense tracking simple and organized.*
